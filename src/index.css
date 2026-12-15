@@ -1,0 +1,98 @@
+
+@import "tailwindcss";
+
+/* =================================
+   DAYFLOW - THEME SYSTEM
+================================= */
+
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
+
+  /* Light Theme */
+  --bg-primary: #F5F1EB;
+  --bg-secondary: #F8F5F0;
+  --bg-card: #FFFFFF;
+  --bg-hover: #EFE9E1;
+
+  --text-primary: #292722;
+  --text-secondary: #77716A;
+  --text-muted: #A39C94;
+
+  --border-color: #EAE3DB;
+
+  --accent: #8B6B4F;
+  --accent-soft: #EBDCCB;
+  --accent-text: #33291F;
+
+  --shadow-card: 0 2px 5px rgba(41, 39, 34, 0.06);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #17181D;
+  --bg-secondary: #1E2027;
+  --bg-card: #252731;
+  --bg-hover: #30323D;
+
+  --text-primary: #F1F0ED;
+  --text-secondary: #B5B2BC;
+  --text-muted: #858391;
+
+  --border-color: #383A46;
+
+  --accent: #B59AE8;
+  --accent-soft: #393149;
+  --accent-text: #E6D9FF;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
