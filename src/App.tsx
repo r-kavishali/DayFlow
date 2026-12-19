@@ -5,9 +5,10 @@ import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
 import Tasks from "./pages/Tasks";
+import Calendar from "./pages/Calendar";
 
 type Theme = "light" | "dark";
-type Page = "Dashboard" | "Tasks";
+type Page = "Dashboard" | "Tasks" | "Calendar";
 
 function App() {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -36,26 +37,22 @@ function App() {
         color: "var(--text-primary)",
       }}
     >
-      {/* Sidebar */}
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
       />
 
-      {/* Main Content */}
       <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-6 lg:p-8">
-
-        {/* Header */}
         <Header
           theme={theme}
           onToggleTheme={toggleTheme}
         />
 
-        {/* Page Content */}
         {activePage === "Dashboard" && <Dashboard />}
 
         {activePage === "Tasks" && <Tasks />}
 
+        {activePage === "Calendar" && <Calendar />}
       </main>
     </div>
   );

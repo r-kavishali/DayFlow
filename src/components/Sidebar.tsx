@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-type Page = "Dashboard" | "Tasks";
+type Page = "Dashboard" | "Tasks" | "Calendar";
 
 interface SidebarProps {
   activePage: Page;
@@ -56,18 +56,24 @@ export default function Sidebar({
               type="button"
               title={item.label}
               onClick={() => {
-                if (item.label === "Dashboard" || item.label === "Tasks") {
-                  onNavigate(item.label);
-                }
-              }}
+                if (
+                   item.label === "Dashboard" ||
+                   item.label === "Tasks" ||
+                  item.label === "Calendar"
+                 ) {
+    onNavigate(item.label);
+  }
+}}
               className="flex w-full items-center justify-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-colors lg:justify-start lg:px-4"
               style={{
                 backgroundColor: active ? "var(--accent-soft)" : "transparent",
                 color: active ? "var(--accent-text)" : "var(--text-secondary)",
                 cursor:
-                  item.label === "Dashboard" || item.label === "Tasks"
-                    ? "pointer"
-                    : "default",
+                  item.label === "Dashboard" ||
+                  item.label === "Tasks" ||
+                  item.label === "Calendar"
+                   ? "pointer"
+                   : "default",
               }}
             >
               <Icon size={19} strokeWidth={1.8} className="shrink-0" />
