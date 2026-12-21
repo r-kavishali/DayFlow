@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-type Page = "Dashboard" | "Tasks" | "Calendar";
+type Page = "Dashboard" | "Tasks" | "Calendar" | "AI Planner";
 
 interface SidebarProps {
   activePage: Page;
@@ -56,11 +56,12 @@ export default function Sidebar({
               type="button"
               title={item.label}
               onClick={() => {
-                if (
-                   item.label === "Dashboard" ||
-                   item.label === "Tasks" ||
-                  item.label === "Calendar"
-                 ) {
+              if (
+                item.label === "Dashboard" ||
+                item.label === "Tasks" ||
+                item.label === "Calendar" ||
+                item.label === "AI Planner"
+              ) {
     onNavigate(item.label);
   }
 }}

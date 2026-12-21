@@ -6,9 +6,15 @@ import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
 import Tasks from "./pages/Tasks";
 import Calendar from "./pages/Calendar";
+import AIPlanner from "./pages/AIPlanner";
 
 type Theme = "light" | "dark";
-type Page = "Dashboard" | "Tasks" | "Calendar";
+
+type Page =
+  | "Dashboard"
+  | "Tasks"
+  | "Calendar"
+  | "AI Planner";
 
 function App() {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -16,7 +22,8 @@ function App() {
     return savedTheme === "dark" ? "dark" : "light";
   });
 
-  const [activePage, setActivePage] = useState<Page>("Dashboard");
+  const [activePage, setActivePage] =
+    useState<Page>("Dashboard");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -53,6 +60,8 @@ function App() {
         {activePage === "Tasks" && <Tasks />}
 
         {activePage === "Calendar" && <Calendar />}
+
+        {activePage === "AI Planner" && <AIPlanner />}
       </main>
     </div>
   );
