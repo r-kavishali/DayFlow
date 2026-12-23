@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-type Page = "Dashboard" | "Tasks" | "Calendar" | "AI Planner";
+type Page = "Dashboard" | "Tasks" | "Calendar" | "AI Planner"| "Insights";
 
 interface SidebarProps {
   activePage: Page;
@@ -60,7 +60,8 @@ export default function Sidebar({
                 item.label === "Dashboard" ||
                 item.label === "Tasks" ||
                 item.label === "Calendar" ||
-                item.label === "AI Planner"
+                item.label === "AI Planner"||
+                item.label === "Insights"
               ) {
     onNavigate(item.label);
   }
@@ -72,7 +73,8 @@ export default function Sidebar({
                 cursor:
                   item.label === "Dashboard" ||
                   item.label === "Tasks" ||
-                  item.label === "Calendar"
+                  item.label === "Calendar"||
+                  item.label === "Insights"
                    ? "pointer"
                    : "default",
               }}
