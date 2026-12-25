@@ -1,4 +1,6 @@
-
+import type {
+  UserPreferences,
+} from "../services/preferencesService";
 import { useState } from "react";
 import {
   Sparkles,
@@ -61,10 +63,21 @@ const panel =
 const field =
   "w-full min-w-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] p-2 text-sm text-[var(--text-primary)]";
 
-export default function AIPlanner() {
-  const [start, setStart] = useState("09:00");
-  const [end, setEnd] = useState("17:00");
-  const [focus, setFocus] = useState("priority");
+interface AIPlannerProps {
+  preferences: UserPreferences;
+}
+
+export default function AIPlanner({
+  preferences,
+}: AIPlannerProps) {
+  const [start, setStart] =
+    useState(preferences.startTime);
+
+  const [end, setEnd] =
+    useState(preferences.endTime);
+
+  const [focus, setFocus] =
+    useState<string>(preferences.planningFocus);
   const [selected, setSelected] = useState(
     tasks.map((task) => task.id)
   );
@@ -80,12 +93,14 @@ export default function AIPlanner() {
   }
 
   function reset() {
-    setStart("09:00");
-    setEnd("17:00");
-    setFocus("priority");
-    setSelected(tasks.map((task) => task.id));
-    clearPlan();
-  }
+  setStart(preferences.startTime);
+  setEnd(preferences.endTime);
+  setFocus(preferences.planningFocus);
+
+  setSelected(tasks.map((task) => task.id));
+
+  clearPlan();
+}
 
   function generatePlan() {
     clearPlan();
@@ -123,7 +138,8 @@ export default function AIPlanner() {
     let cursor = first;
 
     for (const task of chosen) {
-      const gap = blocks.length > 0 ? 15 : 0;
+      const gap =
+          blocks.length > 0 ? preferences.breakDuration : 0;
 
       if (cursor + gap + task.duration > last) {
         unscheduled.push(task.title);
@@ -318,7 +334,8 @@ export default function AIPlanner() {
             </button>
 
             <p className="text-xs text-[var(--text-secondary)]">
-              Local preview using sample tasks and 15-minute breaks.
+              Local preview using sample tasks.
+              Break duration: {preferences.breakDuration} minutes.
               AI integration is not connected yet.
             </p>
           </div>

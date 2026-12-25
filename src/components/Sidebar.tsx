@@ -10,11 +10,18 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-type Page = "Dashboard" | "Tasks" | "Calendar" | "AI Planner"| "Insights";
+type Page =
+  | "Dashboard"
+  | "Tasks"
+  | "Calendar"
+  | "AI Planner"
+  | "Insights"
+  | "Settings";
 
 interface SidebarProps {
   activePage: Page;
   onNavigate: (page: Page) => void;
+  displayName: string;
 }
 
 const navigationItems = [
@@ -28,6 +35,7 @@ const navigationItems = [
 export default function Sidebar({
   activePage,
   onNavigate,
+  displayName,
 }: SidebarProps) {
   return (
     <aside
@@ -38,14 +46,21 @@ export default function Sidebar({
         color: "var(--text-primary)",
       }}
     >
+      {/* Branding */}
       <div className="mb-10 flex items-center justify-center gap-3 px-1 lg:justify-start lg:px-2">
-        <Leaf size={27} strokeWidth={1.8} className="shrink-0" />
+        <Leaf
+          size={27}
+          strokeWidth={1.8}
+          className="shrink-0"
+        />
+
         <span className="hidden text-xl font-bold tracking-tight lg:inline">
           DAYFLOW
         </span>
       </div>
 
-      <nav className="flex-1 space-y-2">
+      {/* Navigation */}
+      <nav className="flex-1 space-y-2 overflow-y-auto">
         {navigationItems.map((item) => {
           const Icon = item.icon;
           const active = activePage === item.label;
@@ -55,37 +70,33 @@ export default function Sidebar({
               key={item.label}
               type="button"
               title={item.label}
-              onClick={() => {
-              if (
-                item.label === "Dashboard" ||
-                item.label === "Tasks" ||
-                item.label === "Calendar" ||
-                item.label === "AI Planner"||
-                item.label === "Insights"
-              ) {
-    onNavigate(item.label);
-  }
-}}
+              aria-current={active ? "page" : undefined}
+              onClick={() => onNavigate(item.label)}
               className="flex w-full items-center justify-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-colors lg:justify-start lg:px-4"
               style={{
-                backgroundColor: active ? "var(--accent-soft)" : "transparent",
-                color: active ? "var(--accent-text)" : "var(--text-secondary)",
-                cursor:
-                  item.label === "Dashboard" ||
-                  item.label === "Tasks" ||
-                  item.label === "Calendar"||
-                  item.label === "Insights"
-                   ? "pointer"
-                   : "default",
+                backgroundColor: active
+                  ? "var(--accent-soft)"
+                  : "transparent",
+                color: active
+                  ? "var(--accent-text)"
+                  : "var(--text-secondary)",
               }}
             >
-              <Icon size={19} strokeWidth={1.8} className="shrink-0" />
-              <span className="hidden lg:inline">{item.label}</span>
+              <Icon
+                size={19}
+                strokeWidth={1.8}
+                className="shrink-0"
+              />
+
+              <span className="hidden lg:inline">
+                {item.label}
+              </span>
             </button>
           );
         })}
       </nav>
 
+      {/* Settings */}
       <div
         className="border-t pt-4"
         style={{ borderColor: "var(--border-color)" }}
@@ -93,16 +104,36 @@ export default function Sidebar({
         <button
           type="button"
           title="Settings"
-          className="flex w-full items-center justify-center gap-3 rounded-xl px-2 py-3 text-sm lg:justify-start lg:px-4"
-          style={{ color: "var(--text-secondary)" }}
+          onClick={() => onNavigate("Settings")}
+          aria-current={
+            activePage === "Settings" ? "page" : undefined
+          }
+          className="flex w-full items-center justify-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-colors lg:justify-start lg:px-4"
+          style={{
+            backgroundColor:
+              activePage === "Settings"
+                ? "var(--accent-soft)"
+                : "transparent",
+            color:
+              activePage === "Settings"
+                ? "var(--accent-text)"
+                : "var(--text-secondary)",
+          }}
         >
           <Settings size={19} className="shrink-0" />
-          <span className="hidden lg:inline">Settings</span>
+
+          <span className="hidden lg:inline">
+            Settings
+          </span>
         </button>
       </div>
 
-      <div
-        className="mt-5 flex items-center justify-center gap-3 rounded-xl border p-2 lg:justify-start lg:p-3"
+      {/* Profile */}
+      <button
+        type="button"
+        title="Profile settings"
+        onClick={() => onNavigate("Settings")}
+        className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl border p-2 text-left lg:justify-start lg:p-3"
         style={{
           backgroundColor: "var(--bg-card)",
           borderColor: "var(--border-color)",
@@ -115,12 +146,18 @@ export default function Sidebar({
             color: "var(--accent-text)",
           }}
         >
-          K
+          {displayName.charAt(0).toUpperCase()}
         </div>
 
         <div className="hidden min-w-0 flex-1 lg:block">
-          <p className="text-sm font-semibold">Kavishali</p>
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+          <p className="truncate text-sm font-semibold">
+            {displayName}
+          </p>
+
+          <p
+            className="text-xs"
+            style={{ color: "var(--text-muted)" }}
+          >
             Personal Workspace
           </p>
         </div>
@@ -130,7 +167,7 @@ export default function Sidebar({
           className="hidden shrink-0 lg:block"
           style={{ color: "var(--text-muted)" }}
         />
-      </div>
+      </button>
     </aside>
   );
 }

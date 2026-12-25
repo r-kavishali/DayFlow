@@ -10,11 +10,13 @@ import {
 interface HeaderProps {
   theme: "light" | "dark";
   onToggleTheme: () => void;
+  displayName: string;
 }
 
 export default function Header({
   theme,
   onToggleTheme,
+  displayName,
 }: HeaderProps) {
   const today = new Date();
 
@@ -37,7 +39,7 @@ export default function Header({
             className="text-2xl font-bold tracking-tight sm:text-3xl"
             style={{ color: "var(--text-primary)" }}
           >
-            Good Morning, Kavishali
+            Good Morning, {displayName}
           </h1>
 
           <Sun size={24} className="text-amber-500" />
